@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f2f2f2;
+            margin: 0;
+        }
+
+        .calculator{
+            width: 300px;
+            background-color: #281C59;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(253, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .display{
+            width: 94%;
+            height: 50px;
+            text-align: right;
+            font-size: 1.5rem;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: none;
+            background-color: #4E8D9C;
+            border-radius: 8px;
+            color: #ffffff;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap:10px;
+        }
+
+        .button {
+            background-color: #85C79A;
+            border: none;
+            font-size: 1.5rem;
+            padding: 20px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background-color 0.3s ,transform 0.2s;
+            color: white;
+
+        }
+
+        .button:hover {
+            background-color: #609171 ;
+            transform: scale(0.8)
+        }
+
+        .button:active {
+            transform: scale(1.05)
+        }
+
+        .button.clear {
+            background-color: #EDF7BD;
+            color:#4E8D9C;
+        }
+
+        .button.clear:hover{
+            background-color: #a7ad84;
+        }
+
+        .button.equal {
+            background-color:#EDF7BD ;
+            color:#4E8D9C;
+        }
+
+        .button.equal:hover{
+            background-color: #a7ad84;
+        }
+
+        .button.operator {
+            background-color:#EDF7BD ;
+            color:#4E8D9C;
+        }
+
+        .button.operator:hover{
+            background-color: #a7ad84;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" class="display" disabled>
+        <div class="buttons">
+            <button class="button clear" onclick="clearDisplay()">C</button>
+            <button class="button operator" onclick="appendOperation('/')">/</button>
+            <button class="button operator" onclick="appendOperation('*')">*</button>
+            <button class="button operator" onclick="appendOperation('-')">-</button>
+
+            <button class="button" onClick="appendNumber('7')">7</button>
+            <button class="button" onClick="appendNumber('8')">8</button>
+            <button class="button" onClick="appendNumber('9')">9</button>
+            <button class="button operator" onclick="appendOperation('+')">+</button>
+
+            <button class="button" onClick="appendNumber('4')">4</button>
+            <button class="button" onClick="appendNumber('5')">5</button>
+            <button class="button" onClick="appendNumber('6')">6</button>
+            <button class="button equal" onClick="calculate()">=</button>
+
+            <button class="button" onClick="appendNumber('1')">1</button>
+            <button class="button" onClick="appendNumber('2')">2</button>
+            <button class="button" onClick="appendNumber('3')">3</button>
+            <button class="button" onClick="appendNumber('0')">0</button>
+        </div>
+    </div>
+
+    <script>
+        let currentInput='';
+        let currentOperation='';
+        let previousInput='';
+
+        function appendNumber(number){
+            currentInput += number;
+            document.getElementById('display').value = `${previousInput} ${currentOperation} ${currentInput}`;
+        }
+
+        function appendOperation(operation){
+            if (currentInput === '') return;
+            if (previousInput !== '') {
+                calculate(); //calculate the previous operation before appending a new one 
+            }
+            currentOperation = operation;
+            previousInput = currentInput;
+            currentInput = '';
+            document.getElementById('display').value = `${previousInput} ${currentOperation}`;
+        }
+
+        function calculate() {
+            if (previousInput === '' || currentInput === '') return;
+            let result;
+            let prev = parseFloat(previousInput);
+            let current = parseFloat(currentInput);
+
+            switch (currentOperation){
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '*':
+                    result = prev * current;
+                    break;
+                case '/' :
+                    if (current === 0){
+                        alert ("Cannot devide by 0")
+                        return;
+                    }
+                    result = prev / current;
+                    break;
+                default : 
+                    return;
+                }
+            currentInput= result.toString();
+            currentOperation = '';
+            previousInput = '';
+            document.getElementById('display').value = currentInput;
+        }
+
+        function clearDisplay() {
+            currentInput = '' ;
+            previousInput = '';
+            currentOperation ='';
+            document.getElementById('display').value='';
+        }
+    </script>
+</body>
+</html>
